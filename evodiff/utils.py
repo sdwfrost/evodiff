@@ -379,14 +379,15 @@ def get_pairwise(msa, alphabet):
 
 def download_model(model_name):
     if model_name == 'carp-38M':
-        url = f"https://zenodo.org/record/6564798/files/carp_38M.pt?download=1"
+        url = f"https://zenodo.org/records/6564798/files/carp_38M.pt?download=1"
     elif model_name == 'carp-640M':
-        url = f"https://zenodo.org/record/6564798/files/carp_640M.pt?download=1"
+        url = f"https://zenodo.org/records/6564798/files/carp_640M.pt?download=1"
     else:
-        url = f"https://zenodo.org/record/8045076/files/" + model_name + ".tar?download=1"
+        url = f"https://zenodo.org/records/8045076/files/" + model_name + ".tar?download=1"
     try:
-        state_dict = torch.hub.load_state_dict_from_url(url, progress=True, map_location=torch.device('cpu'))
-    
+        state_dict = torch.hub.load_state_dict_from_url(
+            url, progress=True, map_location=torch.device('cpu'), weights_only=False
+        )
     except urllib.error.HTTPError as e:
         raise Exception(f"Could not load {url}, check if you specified a correct model name?")
     return state_dict

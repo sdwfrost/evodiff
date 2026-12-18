@@ -7,4 +7,9 @@ from . import losses
 from . import data
 from . import metrics
 from . import pretrained
-from . import plot
+try:
+    from . import plot
+except ImportError:
+    plot = None
+from . import divergence_control
+
